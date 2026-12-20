@@ -381,7 +381,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const productImageSlots = product.gallery?.length ? product.gallery : [product.image];
   const productGalleryLimit = product.slug === "chopped-carbon-fiber" ? 6 : 4;
   const firstSpecTable = product.tds.tables[0];
-  const inquiryHref = `/contact?product=${encodeURIComponent(product.name)}&message=${encodeURIComponent(
+  const ncfRfqSectionId = product.slug === "carbon-fiber-multiaxial-ncf-fabric" ? "ncf-rfq-form" : undefined;
+  const QuoteLink = ncfRfqSectionId ? "a" : Link;
+  const inquiryHref = ncfRfqSectionId ? `#${ncfRfqSectionId}` : `/contact?product=${encodeURIComponent(product.name)}&message=${encodeURIComponent(
     `Please quote ${product.name}. My target specification and quantity are below.`,
   )}`;
   const productUrl = absoluteUrl(`/products/${product.slug}`);
@@ -434,9 +436,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <Link href={inquiryHref} className="sticky-rfq-button" rel="nofollow">
+      <QuoteLink href={inquiryHref} className="sticky-rfq-button" rel="nofollow">
         Request a Quote <ArrowRight size={17} />
-      </Link>
+      </QuoteLink>
 
       <section className="product-template-hero">
         <div className="site-shell">
@@ -454,9 +456,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <h1>{product.name}</h1>
               <p className="product-definition">{product.description}</p>
               <div className="product-template-actions">
-                <Link href={inquiryHref} className="button button-blue" rel="nofollow">
+                <QuoteLink href={inquiryHref} className="button button-blue" rel="nofollow">
                   Request a Quote <ArrowRight size={17} />
-                </Link>
+                </QuoteLink>
                 <Link href="/technical-center" className="button button-outline">
                   Technical Center <FileText size={17} />
                 </Link>
@@ -808,7 +810,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <section className="section product-rfq-section">
+      <section
+        id={ncfRfqSectionId}
+        tabIndex={ncfRfqSectionId ? -1 : undefined}
+        className={ncfRfqSectionId ? "section product-rfq-section scroll-mt-28" : "section product-rfq-section"}
+      >
         <div className="site-shell product-rfq-grid">
           <div>
             <Eyebrow>CTA / RFQ form</Eyebrow>
