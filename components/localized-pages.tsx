@@ -745,7 +745,9 @@ export function LocalizedProductDetailPage({ locale, slug }: LocalizedPageProps 
         .slice(0, 3)
     : [];
   const firstSpecTable = product.tds.tables[0];
-  const inquiryHref = localizedLink(
+  const ncfRfqSectionId = product.slug === "carbon-fiber-multiaxial-ncf-fabric" ? "ncf-rfq-form" : undefined;
+  const QuoteLink = ncfRfqSectionId ? "a" : Link;
+  const inquiryHref = ncfRfqSectionId ? `#${ncfRfqSectionId}` : localizedLink(
     `/contact?product=${encodeURIComponent(product.name)}&message=${encodeURIComponent(
       getRfqPrefillMessage(locale, content.name),
     )}`,
@@ -794,9 +796,9 @@ export function LocalizedProductDetailPage({ locale, slug }: LocalizedPageProps 
 
   return (
     <>
-      <Link href={inquiryHref} className="sticky-rfq-button" rel="nofollow">
+      <QuoteLink href={inquiryHref} className="sticky-rfq-button" rel="nofollow">
         {copy.common.requestQuote} <ArrowRight size={17} />
-      </Link>
+      </QuoteLink>
 
       <section className="product-template-hero">
         <div className="site-shell">
@@ -814,9 +816,9 @@ export function LocalizedProductDetailPage({ locale, slug }: LocalizedPageProps 
               <h1>{content.name}</h1>
               <p className="product-definition">{content.description}</p>
               <div className="product-template-actions">
-                <Link href={inquiryHref} className="button button-blue" rel="nofollow">
+                <QuoteLink href={inquiryHref} className="button button-blue" rel="nofollow">
                   {copy.common.requestQuote} <ArrowRight size={17} />
-                </Link>
+                </QuoteLink>
                 <Link href="/technical-center" hrefLang="en" className="button button-outline">
                   {copy.common.technicalCenter} (EN) <FileText size={17} />
                 </Link>
@@ -1041,7 +1043,11 @@ export function LocalizedProductDetailPage({ locale, slug }: LocalizedPageProps 
         </div>
       </section>
 
-      <section className="section product-rfq-section">
+      <section
+        id={ncfRfqSectionId}
+        tabIndex={ncfRfqSectionId ? -1 : undefined}
+        className={ncfRfqSectionId ? "section product-rfq-section scroll-mt-28" : "section product-rfq-section"}
+      >
         <div className="site-shell product-rfq-grid">
           <div>
             <Eyebrow>RFQ</Eyebrow>
