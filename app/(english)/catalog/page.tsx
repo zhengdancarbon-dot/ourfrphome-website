@@ -422,13 +422,13 @@ export default function CatalogPageRoute() {
           tableColumns={["Construction", "Orientation", "Weight", "Width", "Primary function"]}
           tableRows={[
             ["Biaxial", "+45° / -45°", "300 / 600 g/m²", "1270 mm / custom", "Shear and torsion"],
-            ["Biaxial", "0° / 90°", "300 / 600 g/m²", "1270 mm / custom", "Balanced panels"],
+            ["Biaxial", "0° / 90°", "300 g/m²", "1270 mm / custom", "Balanced panels"],
             ["Triaxial", "0° / +45° / -45°", "Custom", "1270 mm / custom", "Multi-load shells"],
             ["Quadraxial", "0° / +45° / 90° / -45°", "Custom", "1270 mm / custom", "Multi-directional layup"],
           ]}
           imageSrc="/images/products/carbon-fiber-multiaxial-ncf-fabric.webp"
           imageAlt="Carbon fiber multiaxial non-crimp fabric"
-          note="Layer distribution, stitching yarn and architecture are engineered by project."
+          note="The published 600 g/m² TDS covers ±45° only. For 600 g/m² at 0°/90°, confirm construction and documentation before ordering."
         />
 
         <ProductPage
