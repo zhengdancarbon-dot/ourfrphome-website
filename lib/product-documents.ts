@@ -123,8 +123,9 @@ export const productDocuments: ProductDocument[] = [
   {
     productSlug: "milled-carbon-fiber-powder",
     type: "TDS",
-    title: "300 Mesh Milled Carbon Fiber Powder",
-    specification: "PAN-based carbon fiber powder, 300 mesh nominal grade",
+    title: "300 Mesh Milled Carbon Fiber Powder (FRPH-MCFP-300)",
+    specification:
+      "PAN-based FRPH-MCFP-300, nominal 300 mesh. This TDS does not document the FRPH-MCF300 grade listed at an approximately 300 µm typical mean fiber length.",
     language: "English",
     revision: "Rev. 01 / 2026-07",
     href: "/downloads/tds/FRP-HOME-300-Mesh-Milled-Carbon-Fiber-Powder-TDS.pdf",
