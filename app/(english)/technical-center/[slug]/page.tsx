@@ -298,7 +298,13 @@ export default async function TechnicalArticlePage({ params }: TechnicalArticleP
         </div>
       </section>
 
-      <InquiryBand />
+      <InquiryBand
+        cta={article.slug === "300gsm-vs-600gsm-biaxial-carbon-ncf" ? {
+          href: "/products/carbon-fiber-multiaxial-ncf-fabric#ncf-rfq-form",
+          label: "Request a quote for carbon NCF",
+          copy: "Share your fiber directions, areal weight, roll width, resin process and quantity in the carbon NCF quote form.",
+        } : undefined}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
