@@ -181,10 +181,15 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
   );
 }
 
-export function InquiryBand({ product }: { product?: string } = {}) {
-  const inquiryHref = product
+type InquiryBandProps = {
+  product?: string;
+  cta?: { href: string; label: string; copy: string };
+};
+
+export function InquiryBand({ product, cta }: InquiryBandProps = {}) {
+  const inquiryHref = cta?.href ?? (product
     ? `/contact?product=${encodeURIComponent(product)}`
-    : "/contact";
+    : "/contact");
 
   return (
     <section className="inquiry-band">
@@ -194,12 +199,10 @@ export function InquiryBand({ product }: { product?: string } = {}) {
           <h2>Tell us your material requirement.</h2>
         </div>
         <p>
-          Share the product, fiber grade, weave, width, areal weight, quantity
-          and application. Our team will review the details and respond with a
-          practical quotation or material suggestion.
+          {cta?.copy ?? "Share the product, fiber grade, weave, width, areal weight, quantity and application. Our team will review the details and respond with a practical quotation or material suggestion."}
         </p>
         <Link href={inquiryHref} className="button button-light" rel={product ? "nofollow" : undefined}>
-          Send Inquiry <ArrowRight size={18} />
+          {cta?.label ?? "Send Inquiry"} <ArrowRight size={18} />
         </Link>
       </div>
     </section>
