@@ -181,9 +181,9 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
   );
 }
 
-export function InquiryBand({ product }: { product?: string } = {}) {
+export function InquiryBand({ product, message }: { product?: string; message?: string } = {}) {
   const inquiryHref = product
-    ? `/contact?product=${encodeURIComponent(product)}`
+    ? `/contact?product=${encodeURIComponent(product)}${message ? `&message=${encodeURIComponent(message)}` : ""}`
     : "/contact";
 
   return (

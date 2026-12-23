@@ -376,7 +376,7 @@ export default function CatalogPageRoute() {
           code="FRPH-WF"
           tableColumns={["Product", "Tow", "Weight", "Weave", "Width", "Roll"]}
           tableRows={[
-            ["FRPH-WF3K200T", "3K", "200 g/m²", "2×2 twill", "1000 / 1270 / 1500 mm", "50 / 100 m"],
+            ["FRPH-WCF-3K200-T", "3K", "200 g/m²", "Twill", "1000–1500 mm", "100 m nominal"],
             ["FRPH-WF3K240T", "3K", "240 g/m²", "2×2 twill", "1000 / 1270 mm", "50 / 100 m"],
             ["FRPH-WF6K300", "6K", "300 g/m²", "Plain / twill", "1000 / 1270 mm", "50 / 100 m"],
             ["FRPH-WF12K300", "12K", "300 g/m²", "Plain / twill", "1000 / 1270 mm", "50 / 100 m"],
@@ -385,7 +385,7 @@ export default function CatalogPageRoute() {
           ]}
           imageSrc="/images/catalog/frphome/woven-twill.webp"
           imageAlt="Twill carbon fiber woven fabric supplied by FRP HOME"
-          note="Values are common catalog configurations. Final construction, tolerance, fiber source and packing are confirmed by order."
+          note="3K 200 g/m²: TDS reference. Legacy FRPH-WF3K200T, 50 m rolls, fiber grade, tolerances and packing: confirm by order."
         />
 
         <DividerPage
