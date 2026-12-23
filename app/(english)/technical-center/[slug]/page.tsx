@@ -298,7 +298,10 @@ export default async function TechnicalArticlePage({ params }: TechnicalArticleP
         </div>
       </section>
 
-      <InquiryBand />
+      <InquiryBand
+        product={article.slug === "3k-200gsm-carbon-fiber-fabric-selection-rfq-guide" ? "Woven Carbon Fiber Fabric" : undefined}
+        message={article.slug === "3k-200gsm-carbon-fiber-fabric-selection-rfq-guide" ? "Please quote FRPH-WCF-3K200-T (3K, 200 g/m² twill dry carbon fabric). My target width, roll length, quantity and end use are below." : undefined}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
