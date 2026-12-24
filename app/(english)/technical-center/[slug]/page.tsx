@@ -299,6 +299,8 @@ export default async function TechnicalArticlePage({ params }: TechnicalArticleP
       </section>
 
       <InquiryBand
+        product={article.slug === "3k-200gsm-carbon-fiber-fabric-selection-rfq-guide" ? "Woven Carbon Fiber Fabric" : undefined}
+        message={article.slug === "3k-200gsm-carbon-fiber-fabric-selection-rfq-guide" ? "Please quote FRPH-WCF-3K200-T (3K, 200 g/m² twill dry carbon fabric). My target width, roll length, quantity and end use are below." : undefined}
         cta={article.slug === "300gsm-vs-600gsm-biaxial-carbon-ncf" ? {
           href: "/products/carbon-fiber-multiaxial-ncf-fabric#ncf-rfq-form",
           label: "Request a quote for carbon NCF",

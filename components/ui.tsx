@@ -183,12 +183,13 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
 
 type InquiryBandProps = {
   product?: string;
+  message?: string;
   cta?: { href: string; label: string; copy: string };
 };
 
-export function InquiryBand({ product, cta }: InquiryBandProps = {}) {
+export function InquiryBand({ product, message, cta }: InquiryBandProps = {}) {
   const inquiryHref = cta?.href ?? (product
-    ? `/contact?product=${encodeURIComponent(product)}`
+    ? `/contact?product=${encodeURIComponent(product)}${message ? `&message=${encodeURIComponent(message)}` : ""}`
     : "/contact");
 
   return (

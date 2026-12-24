@@ -810,15 +810,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <section
-        id={ncfRfqSectionId}
-        tabIndex={ncfRfqSectionId ? -1 : undefined}
-        className={ncfRfqSectionId ? "section product-rfq-section scroll-mt-28" : "section product-rfq-section"}
-      >
+      <section className="section product-rfq-section">
         <div className="site-shell product-rfq-grid">
           <div>
             <Eyebrow>CTA / RFQ form</Eyebrow>
-            <h2>Send us the specification for {product.shortName}.</h2>
+            <h2
+              id={ncfRfqSectionId}
+              tabIndex={ncfRfqSectionId ? -1 : undefined}
+              className={ncfRfqSectionId ? "scroll-mt-28" : undefined}
+            >
+              Send us the specification for {product.shortName}.
+            </h2>
             <p>
               Include the selected product type, end use, destination country,
               required documents and any drawings or previous specifications.
