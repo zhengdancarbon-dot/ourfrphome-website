@@ -6,6 +6,13 @@ import { productCatalog } from "@/lib/product-catalog";
 import { absoluteUrl } from "@/lib/seo";
 import { technicalArticles } from "@/lib/technical-articles";
 
+// Significant English-page changes from the December 23 release.
+// These are sitemap dates, not new technical review or publication dates.
+const englishPageLastModified: Record<string, string> = {
+  "/catalog": "2026-12-23",
+  "/technical-center/3k-200gsm-carbon-fiber-fabric-selection-rfq-guide": "2026-12-23",
+};
+
 const productLastModified: Record<string, string> = {
   "carbon-fiber-multiaxial-ncf-fabric": "2026-07-27",
   "3k-carbon-fiber-laminate-sheet": "2026-07-27",
@@ -208,8 +215,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const localizedStaticDate = locale !== defaultLocale && route.path === "/products"
       ? routeLastModified
       : undefined;
+    const englishDate = englishPageLastModified[route.path];
     const entryLastModified = locale === defaultLocale
-      ? routeLastModified
+      ? (englishDate ? new Date(englishDate) : routeLastModified)
       : localizedDate
         ? new Date(localizedDate)
         : localizedStaticDate;
