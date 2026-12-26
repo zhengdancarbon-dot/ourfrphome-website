@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ClipboardList, FileText } from "lucide-react";
 import { InquiryBand, PageHero, SectionHeading } from "@/components/ui";
 import { productCatalog } from "@/lib/product-catalog";
+import { localePath } from "@/lib/i18n/config";
 import { getProductDocumentId, productDocuments } from "@/lib/product-documents";
 import { createPageMetadata } from "@/lib/seo";
 import {
@@ -13,6 +14,12 @@ import {
   getTechnicalArticle,
   technicalArticles,
 } from "@/lib/technical-articles";
+
+const localizedWovenProductPages = [
+  { locale: "fr", lang: "fr", label: "Fiche produit : tissu de fibre de carbone", shortLabel: "FR" },
+  { locale: "es", lang: "es", label: "Ficha de producto: tejido de fibra de carbono", shortLabel: "ES" },
+  { locale: "pt-br", lang: "pt-BR", label: "Página do produto: tecido de fibra de carbono", shortLabel: "PT-BR" },
+] as const;
 
 type TechnicalArticleProps = {
   params: Promise<{ slug: string }>;
@@ -112,6 +119,28 @@ export default async function TechnicalArticlePage({ params }: TechnicalArticleP
                 ) : null}
               </div>
             </section>
+
+            {article.slug === "3k-200gsm-carbon-fiber-fabric-selection-rfq-guide" ? (
+              <section className="product-detail-card" id="localized-product-pages">
+                <h2 className="mb-2 text-xl font-bold leading-snug">Woven fabric product pages by language</h2>
+                <p className="mb-4 text-sm leading-relaxed text-[var(--muted)]">
+                  This guide is in English. The localized product pages include the woven-fabric quotation form.
+                </p>
+                <nav aria-label="Localized woven fabric product pages">
+                  <ul className="article-source-list">
+                    {localizedWovenProductPages.map(({ locale, lang, label, shortLabel }) => (
+                      <li key={locale}>
+                        <Link href={localePath("/products/carbon-fiber-woven-fabric", locale)} lang={lang}>
+                          <strong>{label}</strong>
+                          <span>{shortLabel}</span>
+                          <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </section>
+            ) : null}
 
             <section className="product-detail-card" id="definition">
               <SectionHeading eyebrow="Definition" title="What the terms mean." />
