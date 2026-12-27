@@ -860,7 +860,7 @@ export function LocalizedProductDetailPage({ locale, slug }: LocalizedPageProps 
                 <div><dt>{translateLabel(locale, "Product type")}</dt><dd>{content.category}</dd></div>
                 {hasDetailedTranslatedSpecs
                   ? product.specs.map((spec) => (
-                      <div key={spec.label}><dt>{translateLabel(locale, spec.label)}</dt><dd>{translateSpecText(locale, spec.value)}</dd></div>
+                      <div key={spec.label}><dt>{translateLabel(locale, spec.label, product.slug)}</dt><dd>{translateSpecText(locale, spec.value, product.slug)}</dd></div>
                     ))
                   : <div><dt>{copy.common.specifications}</dt><dd>{content.heroCopy}</dd></div>}
                 <div><dt>{copy.common.documents}</dt><dd>{copy.common.documentsByScope}</dd></div>
@@ -873,20 +873,20 @@ export function LocalizedProductDetailPage({ locale, slug }: LocalizedPageProps 
                 <>
                   <SectionHeading
                     eyebrow={copy.common.specifications}
-                    title={translateSpecText(locale, firstSpecTable.title)}
-                    copy={translateSpecText(locale, product.tds.note)}
+                    title={translateSpecText(locale, firstSpecTable.title, product.slug)}
+                    copy={translateSpecText(locale, product.tds.note, product.slug)}
                   />
                   <div className="table-wrap">
                     <table className="technical-table">
                       <thead>
                         <tr>
-                          {firstSpecTable.columns.map((column) => <th key={column}>{translateSpecText(locale, column)}</th>)}
+                          {firstSpecTable.columns.map((column) => <th key={column}>{translateSpecText(locale, column, product.slug)}</th>)}
                         </tr>
                       </thead>
                       <tbody>
                         {firstSpecTable.rows.map((row) => (
                           <tr key={row.join("|")}>
-                            {row.map((cell, index) => <td key={`${cell}-${index}`}>{translateSpecText(locale, cell)}</td>)}
+                            {row.map((cell, index) => <td key={`${cell}-${index}`}>{translateSpecText(locale, cell, product.slug)}</td>)}
                           </tr>
                         ))}
                       </tbody>

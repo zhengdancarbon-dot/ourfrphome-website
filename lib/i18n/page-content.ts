@@ -1295,12 +1295,76 @@ export function getLocalizedApplicationContent(locale: Locale, slug: string) {
   return localizedApplicationContent[locale][slug as (typeof phaseOneApplicationSlugs)[number]];
 }
 
-export function translateLabel(locale: Locale, label: string) {
+// These exact translations are scoped to the documented woven-fabric table.
+// Other product families retain their existing labels and specification copy.
+const wovenSpecTranslations: Record<"es" | "pt-br", Record<string, string>> = {
+  es: {
+    "Documented product": "Producto documentado",
+    "Documented width": "Ancho documentado",
+    "Documented roll": "Longitud de rollo documentada",
+    "Other constructions": "Otras construcciones",
+    "3K / 200 g/m² / twill": "3K / 200 g/m² / sarga (twill)",
+    "100 m nominal": "100 m nominales",
+    "Tow, weave, weight and width by order review": "Mecha (tow), ligamento, gramaje y ancho sujetos a revisión del pedido",
+    "Documented and order-review woven fabric scope": "Tejidos: TDS y cotización",
+    "The 3K 200 g/m² twill row below is supported by the published FRP HOME TDS. Other woven constructions remain quotation items until matching product data are confirmed.":
+      "La fila de sarga 3K de 200 g/m² se basa en la ficha técnica (TDS) publicada por FRP HOME. Las demás construcciones se cotizan tras confirmar los datos técnicos correspondientes.",
+    "Product / inquiry": "Producto / consulta",
+    Tow: "Mecha (tow)",
+    "Areal weight": "Gramaje",
+    Weave: "Ligamento",
+    "Roll / status": "Rollo / estado",
+    Twill: "Sarga (twill)",
+    "100 m nominal / published TDS": "100 m nominales / TDS publicado",
+    "Other woven fabric": "Otros tejidos",
+    "By requested construction": "Según construcción solicitada",
+    "Plain / twill / satin / jacquard": "Tafetán / sarga / satén / jacquard",
+    "By quotation": "Según cotización",
+    "Matching product data required": "Requiere datos técnicos correspondientes",
+    "Spread tow fabric": "Tejido de mecha extendida (spread tow)",
+    "Separate product review": "Revisión de producto por separado",
+  },
+  "pt-br": {
+    "Documented product": "Produto documentado",
+    "Documented width": "Largura documentada",
+    "Documented roll": "Comprimento de rolo documentado",
+    "Other constructions": "Outras construções",
+    "3K / 200 g/m² / twill": "3K / 200 g/m² / sarja (twill)",
+    "100 m nominal": "100 m nominais",
+    "Tow, weave, weight and width by order review": "Feixe (tow), ligamento, gramatura e largura sujeitos à análise do pedido",
+    "Documented and order-review woven fabric scope": "Tecidos: TDS e cotação",
+    "The 3K 200 g/m² twill row below is supported by the published FRP HOME TDS. Other woven constructions remain quotation items until matching product data are confirmed.":
+      "A linha de sarja 3K de 200 g/m² se baseia na ficha técnica (TDS) publicada pela FRP HOME. As demais construções dependem de cotação e da confirmação dos dados técnicos correspondentes.",
+    "Product / inquiry": "Produto / consulta",
+    Tow: "Feixe (tow)",
+    "Areal weight": "Gramatura",
+    Weave: "Ligamento",
+    "Roll / status": "Rolo / situação",
+    Twill: "Sarja (twill)",
+    "100 m nominal / published TDS": "100 m nominais / TDS publicado",
+    "Other woven fabric": "Outros tecidos",
+    "By requested construction": "Conforme construção solicitada",
+    "Plain / twill / satin / jacquard": "Tafetá / sarja / cetim / jacquard",
+    "By quotation": "Sob cotação",
+    "Matching product data required": "Requer dados técnicos correspondentes",
+    "Spread tow fabric": "Tecido de feixe espalhado (spread tow)",
+    "Separate product review": "Análise de produto separada",
+  },
+};
+
+function getWovenSpecTranslation(locale: Locale, text: string, productSlug?: string) {
+  if (productSlug !== "carbon-fiber-woven-fabric" || (locale !== "es" && locale !== "pt-br")) {
+    return undefined;
+  }
+  return wovenSpecTranslations[locale][text];
+}
+
+export function translateLabel(locale: Locale, label: string, productSlug?: string) {
   if (locale === defaultLocale) return label;
   if (locale !== "es" && locale !== "pt-br") {
     return translateExtendedLabel(locale as ExtendedLocale, label);
   }
-  return labelTranslations[locale][label] ?? label;
+  return getWovenSpecTranslation(locale, label, productSlug) ?? labelTranslations[locale][label] ?? label;
 }
 
 const specTextTranslations: Record<"es" | "pt-br", Record<string, string>> = {
@@ -1409,12 +1473,12 @@ const specPhraseTranslations: Record<"es" | "pt-br", Array<[RegExp, string]>> = 
   ],
 };
 
-export function translateSpecText(locale: Locale, text: string) {
+export function translateSpecText(locale: Locale, text: string, productSlug?: string) {
   if (locale === defaultLocale) return text;
   if (locale !== "es" && locale !== "pt-br") {
     return translateExtendedSpecText(locale as ExtendedLocale, text);
   }
-  const exact = specTextTranslations[locale][text] ?? labelTranslations[locale][text];
+  const exact = getWovenSpecTranslation(locale, text, productSlug) ?? specTextTranslations[locale][text] ?? labelTranslations[locale][text];
   if (exact) return exact;
   return specPhraseTranslations[locale].reduce((value, [pattern, replacement]) => value.replace(pattern, replacement), text);
 }
