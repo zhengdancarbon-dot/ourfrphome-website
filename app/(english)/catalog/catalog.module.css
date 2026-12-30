@@ -1120,6 +1120,42 @@
   line-height: 1.45;
 }
 
+.printQuoteLink {
+  display: none;
+  color: #184d76;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 1px;
+}
+
+.catalogQuoteLink {
+  display: flex;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  color: #fff;
+  background: #234b69;
+  border: 2px solid #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.catalogQuoteLink:hover {
+  background: #16364e;
+}
+
+.catalogQuoteLink:focus-visible {
+  outline: 3px solid #ffb274;
+  outline-offset: 3px;
+}
+
 .applicationLine {
   display: grid;
   grid-template-columns: 30mm 1fr;
@@ -1805,6 +1841,11 @@
   .catalogStack {
     zoom: 0.78;
   }
+
+  .catalogQuoteLink {
+    min-height: 62px;
+    font-size: 20px;
+  }
 }
 
 @media (max-width: 680px) {
@@ -1814,6 +1855,11 @@
 
   .catalogStack {
     zoom: 0.58;
+  }
+
+  .catalogQuoteLink {
+    min-height: 83px;
+    font-size: 27px;
   }
 
   .toolbarActions button,
@@ -1826,6 +1872,11 @@
 @media (max-width: 480px) {
   .catalogStack {
     zoom: 0.43;
+  }
+
+  .catalogQuoteLink {
+    min-height: 112px;
+    font-size: 36px;
   }
 
   .toolbarActions button:first-child {
@@ -1844,8 +1895,13 @@
     background: #fff;
   }
 
-  .catalogToolbar {
+  .catalogToolbar,
+  .catalogQuoteLink {
     display: none !important;
+  }
+
+  .printQuoteLink {
+    display: inline;
   }
 
   .catalogStack {

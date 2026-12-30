@@ -140,6 +140,14 @@ function ProcessStep({
   );
 }
 
+// The printed catalog must link to the production quote page, even from previews.
+const woven3kQuoteHref =
+  "https://www.myfrphome.com/contact?product=" +
+  encodeURIComponent("Woven Carbon Fiber Fabric") +
+  "&message=" +
+  encodeURIComponent("Please quote FRPH-WCF-3K200-T (3K, 200 g/m² twill dry carbon fabric). My target width, roll length, quantity and end use are below.");
+const woven3kQuoteLabel = "Request a quote for FRPH-WCF-3K200-T";
+
 export default function CatalogPageRoute() {
   return (
     <div className={`${styles.catalogRoot} catalog-root`}>
@@ -385,8 +393,23 @@ export default function CatalogPageRoute() {
           ]}
           imageSrc="/images/catalog/frphome/woven-twill.webp"
           imageAlt="Twill carbon fiber woven fabric supplied by FRP HOME"
-          note="3K 200 g/m²: TDS reference. Legacy FRPH-WF3K200T, 50 m rolls, fiber grade, tolerances and packing: confirm by order."
+          note={
+            <>
+              3K 200 g/m²: TDS reference. Legacy FRPH-WF3K200T, 50 m rolls, fiber grade, tolerances and packing: confirm by order.{" "}
+              <a
+                href={woven3kQuoteHref}
+                className={styles.printQuoteLink}
+                rel="nofollow"
+              >
+                {woven3kQuoteLabel}
+              </a>
+            </>
+          }
         />
+
+        <a className={styles.catalogQuoteLink} href={woven3kQuoteHref} rel="nofollow">
+          {woven3kQuoteLabel}
+        </a>
 
         <DividerPage
           page={9}
