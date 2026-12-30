@@ -239,7 +239,7 @@ export function ProductPage({
   code: string;
   tableColumns: string[];
   tableRows: string[][];
-  note?: string;
+  note?: ReactNode;
   imageSrc?: string;
   imageAlt?: string;
   objectPosition?: string;
